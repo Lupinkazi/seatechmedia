@@ -2335,6 +2335,65 @@ p {
   font-weight: 700;
 }
 
+.it-work-list {
+  display: grid;
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto 30px;
+}
+
+.it-work-list .it-work-preview {
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  max-width: none;
+  margin: 0;
+}
+
+.it-work-list .it-work-preview__image-wrap {
+  aspect-ratio: 3 / 2;
+}
+
+/* End the Bhakti Yog preview at the hero, keeping the full navigation visible. */
+.it-work-list .it-work-preview__image-wrap:has(img[src$="it-bhakti-yog-homepage.jpg"]) {
+  aspect-ratio: 1296 / 750;
+}
+
+.it-work-list .it-work-preview__image-wrap img {
+  object-position: top;
+}
+
+.it-work-list .it-work-preview__copy > strong {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+}
+
+.it-work-list .it-work-preview__eyebrow {
+  color: #b84325;
+}
+
+.it-work-list .it-work-preview__action {
+  background: #bf4725;
+}
+
+.it-work-list .it-work-preview:hover img {
+  transform: none;
+}
+
+@media (max-width: 799px) {
+  .it-work-list .it-work-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .it-work-list .it-work-preview__copy {
+    padding: 4px 8px 10px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .it-work-list .it-work-preview:hover {
+    transform: none;
+  }
+}
+
 .video-work-preview .it-work-preview__image-wrap {
   aspect-ratio: 4 / 3;
 }

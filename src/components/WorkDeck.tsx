@@ -6,7 +6,7 @@ import {
   WORK_IMAGE_SIZES,
 } from "../lib/work-images";
 
-// Categories with portfolio imagery use the flip deck; IT opens its external project.
+// Categories with portfolio imagery use the flip deck; IT lists linked projects.
 const DECK_CATEGORIES: readonly WorkCategoryId[] = [
   "photography",
   "videography",
@@ -90,35 +90,41 @@ export default function WorkDeck() {
     );
   }
 
-  if (category?.id === "it" && category.externalHref && allItems[0]) {
+  if (category?.id === "it") {
     return (
-      <a
-        aria-label={`Open ${allItems[0].title} in a new tab`}
-        className="it-work-preview"
-        href={category.externalHref}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        <span className="it-work-preview__image-wrap">
-          <img
-            alt={allItems[0].imageAlt}
-            height="768"
-            loading="lazy"
-            sizes={WORK_IMAGE_SIZES}
-            src={allItems[0].image}
-            srcSet={getResponsiveWorkImageSrcSet(allItems[0].image)}
-            width="927"
-          />
-        </span>
-        <span className="it-work-preview__copy">
-          <span className="it-work-preview__eyebrow">Featured IT project</span>
-          <strong>{allItems[0].title}</strong>
-          <span>{allItems[0].description}</span>
-          <span className="it-work-preview__action">
-            Visit StockWise <span aria-hidden="true">↗</span>
-          </span>
-        </span>
-      </a>
+      <div className="it-work-list">
+        {category.portfolioItems.map((item) => (
+          <a
+            key={item.id}
+            aria-label={`${item.ctaLabel}: ${item.title} (opens in a new tab)`}
+            className="it-work-preview"
+            href={item.externalHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="it-work-preview__image-wrap">
+              <img
+                alt={item.imageAlt}
+                width={item.imageWidth}
+                height={item.imageHeight}
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 799px) calc(100vw - 56px), (max-width: 1040px) 50vw, 500px"
+                src={item.image}
+                srcSet={getResponsiveWorkImageSrcSet(item.image)}
+              />
+            </span>
+            <span className="it-work-preview__copy">
+              <span className="it-work-preview__eyebrow">{item.projectType}</span>
+              <strong>{item.title}</strong>
+              <span>{item.description}</span>
+              <span className="it-work-preview__action">
+                {item.ctaLabel} <span aria-hidden="true">↗</span>
+              </span>
+            </span>
+          </a>
+        ))}
+      </div>
     );
   }
 

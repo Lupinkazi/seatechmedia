@@ -56,6 +56,10 @@ export interface PortfolioWorkItem {
   imageAlt: string;
   /** Optional link to the project on an external platform. */
   externalHref?: string;
+  projectType?: string;
+  ctaLabel?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   /** Subcategory label — must match one of the entries in the category's subcategory list. */
   subcategory?: string;
   /** Optional shoot location within Nepal. */
@@ -621,9 +625,8 @@ export const WORK_CATEGORIES = [
   {
     id: "it",
     label: "IT",
-    shortDescription: "StockWise inventory and cash-movement tools for growing businesses in Nepal.",
+    shortDescription: "Inventory software and websites for Nepali businesses, cooperatives and foundations.",
     folderImage: "/images/work/it-stockwise-shop.jpg",
-    externalHref: "https://stockwise-nepal-omega.vercel.app/",
     workSectionTarget: "#portfolio",
     portfolioItems: [
       {
@@ -631,7 +634,38 @@ export const WORK_CATEGORIES = [
         title: "StockWise — inventory tools for Nepali businesses",
         description: "Track sales, purchases, expiry dates, and cash movement with StockWise.",
         image: "/images/work/it-stockwise-shop.jpg",
-        imageAlt: "Screenshot of the StockWise Nepal homepage and its inventory management message",
+        imageAlt: "Shopkeeper using a laptop at a store counter in Nepal",
+        imageWidth: 1536,
+        imageHeight: 1024,
+        projectType: "Featured IT project",
+        ctaLabel: "Visit StockWise",
+        externalHref: "https://stockwise-nepal-omega.vercel.app/",
+        source: "original",
+      },
+      {
+        id: 502,
+        title: "Janasagar Sahakari — Digital Cooperative Platform",
+        description: "A responsive cooperative website providing access to financial service information, member resources, notices and organizational updates, supported by a content management dashboard.",
+        image: "/images/work/it-janasagar-homepage.jpg",
+        imageAlt: "Janasagar Sahakari homepage showing the cooperative’s cash counter and loan information",
+        imageWidth: 1296,
+        imageHeight: 864,
+        projectType: "Website Development",
+        ctaLabel: "Visit Janasagar",
+        externalHref: "https://janasagar.com.np/",
+        source: "original",
+      },
+      {
+        id: 503,
+        title: "Bhakti Yog Foundation Nepal — Spiritual & Cultural Platform",
+        description: "A Nepali-language website dedicated to spiritual awareness, Vedic culture and community welfare, showcasing programs, publications, galleries and Jyotish consultation services.",
+        image: "/images/work/it-bhakti-yog-homepage.jpg",
+        imageAlt: "Bhakti Yog Foundation Nepal homepage with Nepali navigation and a list of programs",
+        imageWidth: 1296,
+        imageHeight: 864,
+        projectType: "Website Development",
+        ctaLabel: "Visit Bhakti Yog",
+        externalHref: "https://bhaktiyogfoundationnepal.org/",
         source: "original",
       },
     ],

@@ -764,6 +764,15 @@ document.addEventListener('click', (event) => {
   if (!getWorkCategory(categoryId)) return;
 
   event.preventDefault();
+  // React owns the active filter and history; changing the URL alone leaves the old deck visible.
+  if (categoryId === 'it' && portfolioFilters?.dataset.reactFilters === 'true') {
+    const itFilter = portfolioFilters.querySelector('[data-category-id="it"]');
+    if (itFilter) {
+      itFilter.click();
+      setPortfolioFilter(categoryId, { scrollToWork: true });
+      return;
+    }
+  }
   setPortfolioFilter(categoryId, { updateUrl: true, scrollToWork: true });
 });
 
